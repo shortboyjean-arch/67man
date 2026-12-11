@@ -1,3 +1,4 @@
+
 name: Build VOID Menu Fabric Mod
 
 on:
@@ -14,6 +15,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -30,6 +32,7 @@ jobs:
           gradle-version: "9.2.1"
 
       - name: Build mod
+        working-directory: ./voidmenu
         run: gradle clean build --no-daemon --stacktrace
 
       - name: Upload installable Fabric JAR
@@ -37,8 +40,8 @@ jobs:
         with:
           name: voidmenu-fabric-mod
           path: |
-            build/libs/*.jar
-            !build/libs/*-dev.jar
-            !build/libs/*-sources.jar
+            voidmenu/build/libs/*.jar
+            !voidmenu/build/libs/*-dev.jar
+            !voidmenu/build/libs/*-sources.jar
           if-no-files-found: error
           retention-days: 30
